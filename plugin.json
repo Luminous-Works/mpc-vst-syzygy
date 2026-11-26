@@ -1,0 +1,17 @@
+{
+  "name": "SYZYGY",
+  "manufacturer": "Lumina Aerospace LLC",
+  "version": "0.1.0",
+  "format": "vst2",
+  "kind": "instrument",
+  "uid": "SyZg",
+  "numInputs": 0,
+  "numOutputs": 2,
+  "category": "Synth",
+  "file32": "VST/syzygy-arm32.so",
+  "file64": "VST/syzygy-arm64.so",
+  "description": "SYZYGY: eight-voice instrument. Every note is four related waves spread across stereo, in phase, ratio or orbit relation, with a tempo-synced Moon cycle, filter, chorus and reverb. Lumina Aerospace LLC.",
+  "author": "Lumina Aerospace LLC",
+  "url": "https://github.com/Luminous-Works/mpc-vst-syzygy",
+  "license": "MIT"
+}

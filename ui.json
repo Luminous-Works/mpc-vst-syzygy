@@ -1,0 +1,13 @@
+{ "kit": "amber", "style": { "background": "ff091422", "accent": "ff2ec4b6", "text": "ffffffff", "muted": "ffb9dedb" }, "pages": [
+  { "name": "WAVES", "controls": [
+    { "param": "Relation", "widget": "switch" }, { "param": "Shape", "widget": "knob" }, { "param": "Slope", "widget": "knob" }, { "param": "Smooth", "widget": "knob" },
+    { "param": "Shift", "widget": "knob" }, { "param": "Spread", "widget": "knob" }, { "param": "Coarse", "widget": "knob", "polarity": "bipolar" }, { "param": "Fine", "widget": "knob", "polarity": "bipolar" },
+    { "param": "Level", "widget": "fader" }, { "param": "Glide", "widget": "knob" }, "empty", "empty" ] },
+  { "name": "MOON", "controls": [
+    { "param": "Moon Depth", "widget": "knob" }, { "param": "Moon Rate", "widget": "knob" }, { "param": "Moon Sync", "widget": "slider", "overlay": "menu" }, { "param": "Moon Voice", "widget": "knob" },
+    { "param": "Chorus", "widget": "knob" }, { "param": "Reverb Mix", "widget": "knob" }, { "param": "Reverb Size", "widget": "knob" }, "empty" ] },
+  { "name": "SHORE", "controls": [
+    { "param": "Cutoff", "widget": "knob" }, { "param": "Resonance", "widget": "knob" }, { "param": "Filter Env", "widget": "knob" }, { "param": "Key Track", "widget": "knob" },
+    { "param": "Attack", "widget": "fader" }, { "param": "Decay", "widget": "fader" }, { "param": "Sustain", "widget": "fader" }, { "param": "Release", "widget": "fader" },
+    { "param": "Velocity", "widget": "knob" }, "empty", "empty", "empty" ] }
+] }
