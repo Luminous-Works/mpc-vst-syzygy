@@ -27,5 +27,9 @@ The MPC Plugin SDK must sit next to this folder.
     python ../mpc-plugin-builder-sdk/tools/build.py "<this folder>"
     ../mpc-plugin-builder-sdk/.sdk-tools/host_sim build/native/syzygy.dll test --wav build/test.wav
 
+## Known gaps
+- Aliasing: in Ratio at very high notes (MIDI 105) with Shape and Smooth at maximum, the strongest false tone is only about 13 dB below the strongest harmonic. Other cases measured 40 dB or more below. See docs/MEASUREMENTS.md.
+- Glass Reef and Bell Marker are quieter than the other presets.
+
 ## Credit
 Built on the Tides 2 slope generator by Émilie Gillet (MIT). SYZYGY is an independent project, not affiliated with or endorsed by Émilie Gillet or Mutable Instruments. See THIRD_PARTY_NOTICES.md.
