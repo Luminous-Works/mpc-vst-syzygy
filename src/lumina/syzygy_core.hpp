@@ -8,6 +8,7 @@
 namespace syz {
 
 constexpr int kVoices = 8, kChunk = 16;
+constexpr double kPi = 3.14159265358979323846;   // M_PI depends on include order
 enum Relation { Phase = 0, Ratio = 1, Orbit = 2 };
 
 struct Settings {                       // plain units; percentages are 0..1
@@ -157,7 +158,7 @@ class Core {
       v.pitch += glide * ((float)v.note - v.pitch);
       const float semis = v.pitch + bend_ + s_.coarse + s_.fine * 0.01f;
       const float hz = 440.0f * std::pow(2.0f, (semis - 69.0f) / 12.0f);
-      const float moon = s_.moonDepth * (float)std::sin(2.0 * M_PI * (moonPhase_ + (double)s_.moonVoice * vi / kVoices));
+      const float moon = s_.moonDepth * (float)std::sin(2.0 * kPi * (moonPhase_ + (double)s_.moonVoice * vi / kVoices));
 
       float shift = s_.shift, width = s_.spread, panShift = 0;
       tides::OutputMode mode = tides::OUTPUT_MODE_SLOPE_PHASE;
@@ -179,13 +180,13 @@ class Core {
       const float norm = s_.relation == Orbit ? 1.0f : 0.5f;
       for (int c = 0; c < 4; ++c) {
         const float pan = limit(basePan[c] * width + panShift, -1.0f, 1.0f);
-        const float a = (pan + 1.0f) * 0.25f * (float)M_PI;
+        const float a = (pan + 1.0f) * 0.25f * (float)kPi;
         gl[c] = std::cos(a) * norm * 0.2f; gr[c] = std::sin(a) * norm * 0.2f;   // 0.2: engine is about +/-5
       }
       // Zero-delay-feedback low-pass, coefficients once per chunk.
       const float octaves = s_.filterEnv * 6.0f * v.env.v + s_.keyTrack * (semis - 60.0f) / 12.0f;
       const float fc = limit(s_.cutoff * std::pow(2.0f, octaves), 20.0f, 0.45f * sr_);
-      const float g = std::tan((float)M_PI * fc / sr_), k = 2.0f - 1.9f * s_.resonance;
+      const float g = std::tan((float)kPi * fc / sr_), k = 2.0f - 1.9f * s_.resonance;
       const float a1 = 1.0f / (1.0f + g * (g + k)), a2 = g * a1, a3 = g * a2;
       const float vel = (1.0f - s_.velocity) + s_.velocity * v.velocity;
       auto lp = [&](float x, float& ic1, float& ic2) {
@@ -210,7 +211,7 @@ class Core {
 
   void effects(const float* inL, const float* inR, float* outL, float* outR, int n) {
     chorusPhase_ += 0.6f * n / sr_; if (chorusPhase_ >= 1) chorusPhase_ -= 1;
-    const float target = 0.012f * sr_ + 0.004f * sr_ * std::sin(2.0f * (float)M_PI * chorusPhase_);
+    const float target = 0.012f * sr_ + 0.004f * sr_ * std::sin(2.0f * (float)kPi * chorusPhase_);
     const float step = (target - chorusDelay_) / (float)n;
     const float fb = 0.70f + 0.28f * s_.reverbSize;
     for (int i = 0; i < n; ++i) {
