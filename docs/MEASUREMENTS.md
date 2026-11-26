@@ -16,14 +16,14 @@ Each preset: notes 48, 55 and 64 held 4 s, then 2 s of release. Levels in dBFS, 
 | 10 | Sub Stack | -19.8 | -19.9 | 0.2 | 0.736 |
 | 11 | Fifths Ashore | -17.1 | -18.9 | 1.8 | 0.759 |
 | 12 | Beating Deep | -17.1 | -19.2 | 2.1 | 0.578 |
-| 13 | Chord Buoy | -28.0 | -28.9 | 1.0 | 0.495 |
+| 13 | Chord Buoy | -25.1 | -26.1 | 1.0 | 0.687 |
 | 14 | Harbor Organ | -18.2 | -18.9 | 0.8 | 0.862 |
 | 15 | Bell Marker | -29.6 | -31.1 | 1.5 | 0.678 |
 | 16 | Wide Cluster | -12.9 | -15.9 | 3.0 | 0.914 |
 | 17 | Slow Orbit | -14.5 | -15.0 | 0.4 | 0.705 |
 | 18 | Satellite | -18.3 | -18.6 | 0.3 | 0.609 |
 | 19 | Perigee Bass | -20.1 | -20.2 | 0.1 | 0.746 |
-| 20 | Apogee Keys | -22.7 | -23.1 | 0.4 | 0.568 |
+| 20 | Apogee Keys | -25.5 | -25.8 | 0.3 | 0.822 |
 | 21 | Eclipse | -17.1 | -19.7 | 2.5 | 0.654 |
 | 22 | Gibbous | -16.5 | -16.9 | 0.4 | 0.750 |
 | 23 | Pulse Tide | -19.3 | -19.6 | 0.3 | 0.561 |
