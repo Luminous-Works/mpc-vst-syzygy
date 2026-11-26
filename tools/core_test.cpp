@@ -58,9 +58,50 @@ static void testPitch() {
   }
 }
 
+static float rms(const std::vector<float>& x, int from) { double s = 0; for (size_t i = from; i < x.size(); ++i) s += (double)x[i] * x[i]; return (float)std::sqrt(s / (x.size() - from)); }
+static void testVoices() {
+  static syz::Core c; c.prepare(44100); syz::Settings s = dry(); s.release = 0.05f; c.setSettings(s);
+  for (int i = 0; i < 12; ++i) c.noteOn(48 + i, 1.0f);
+  render(c, 4410); CHECK(c.activeVoices() == 8, "voices %d", c.activeVoices());
+  for (int i = 0; i < 12; ++i) c.noteOff(48 + i);
+  render(c, 44100); CHECK(c.activeVoices() == 0, "stuck voices %d", c.activeVoices());
+  c.sustain(true); c.noteOn(60, 1); c.noteOff(60); render(c, 44100); CHECK(c.activeVoices() == 1, "pedal");
+  c.sustain(false); render(c, 44100); CHECK(c.activeVoices() == 0, "pedal release");
+  c.noteOn(60, 1); c.allNotesOff(); const Buf t = render(c, 88200); CHECK(rms(t.l, 66150) < 1e-4f, "tail %g", rms(t.l, 66150));
+  // A note released while its voice is still being stolen must not stick.
+  for (int i = 0; i < 8; ++i) c.noteOn(40 + i, 1);
+  c.noteOn(90, 1); c.noteOff(90);
+  for (int i = 0; i < 8; ++i) c.noteOff(40 + i);
+  render(c, 44100); CHECK(c.activeVoices() == 0, "steal stuck %d", c.activeVoices());
+}
+static void testSafety() {
+  static syz::Core c; c.prepare(44100); uint32_t seed = 7;
+  auto rnd = [&] { seed = seed * 1664525u + 1013904223u; return (float)(seed >> 8) / 16777216.0f; };
+  for (int k = 0; k < 400; ++k) {
+    syz::Settings s; s.relation = (int)(rnd() * 2.999f); s.shape = rnd(); s.slope = rnd(); s.smooth = rnd(); s.shift = rnd(); s.spread = rnd();
+    s.coarse = rnd() * 48 - 24; s.cutoff = 20 + rnd() * 17980; s.resonance = rnd(); s.filterEnv = rnd(); s.moonDepth = rnd();
+    s.moonSync = (int)(rnd() * 7.999f); s.chorus = rnd(); s.reverbMix = rnd(); s.reverbSize = rnd(); s.level = 1;
+    c.setSettings(s); c.noteOn(12 + (int)(rnd() * 108), rnd()); if (rnd() < 0.5f) c.noteOff(12 + (int)(rnd() * 108));
+    const Buf b = render(c, 1024);
+    for (int i = 0; i < 1024; ++i) CHECK(std::isfinite(b.l[i]) && std::fabs(b.l[i]) <= 1.0f && std::isfinite(b.r[i]) && std::fabs(b.r[i]) <= 1.0f, "bad sample at sweep %d", k);
+    if (g_fail > 20) return;
+  }
+}
+static void testDc() {
+  for (int rel = 0; rel < 3; ++rel) {
+    static syz::Core c; c.prepare(44100); syz::Settings s = dry(); s.relation = rel; s.slope = 0.1f; s.smooth = 0.9f; c.setSettings(s); c.noteOn(57, 1);
+    const Buf b = render(c, 88200); double m = 0; for (int i = 44100; i < 88200; ++i) m += b.l[i];
+    CHECK(std::fabs(m / 44100) < 0.005, "dc %f in relation %d", m / 44100, rel);
+    CHECK(rms(b.l, 44100) > 0.01f, "relation %d is silent", rel);
+  }
+}
+
 int main() {
   testEngine();
   testPitch();
+  testVoices();
+  testSafety();
+  testDc();
   std::printf(g_fail ? "%d FAILURES\n" : "ALL PASSED\n", g_fail);
   return g_fail ? 1 : 0;
 }
