@@ -96,12 +96,40 @@ static void testDc() {
   }
 }
 
+static void testRatio() {            // table index 18 is {1, 2, 3, 4}; shift = (index + 0.5) / 21
+  static syz::Core c; c.prepare(44100); syz::Settings s = dry(); s.relation = syz::Ratio; s.shift = 18.5f / 21.0f; s.spread = 0; c.setSettings(s); c.noteOn(57, 1);
+  const Buf b = render(c, 88200);
+  for (int h = 1; h <= 4; ++h) CHECK(binPower(b.l, 220.0 * h, 4410) > 20.0 * binPower(b.l, 220.0 * h + 55.0, 4410), "missing partial %d", h);
+}
+static void testOrbitNeverSilent() {
+  for (int k = 0; k <= 20; ++k) {
+    static syz::Core c; c.prepare(44100); syz::Settings s = dry(); s.relation = syz::Orbit; s.shift = k / 20.0f; c.setSettings(s); c.noteOn(57, 1);
+    const Buf b = render(c, 22050); CHECK(rms(b.l, 4410) + rms(b.r, 4410) > 0.02f, "orbit silent at shift %d/20", k);
+  }
+}
+static Buf moonRun() {
+  static syz::Core c; syz::Settings s; s.moonDepth = 1; s.moonSync = 3; c.setSettings(s); c.prepare(44100); c.noteOn(57, 1);
+  Buf all; double ppq = 8.0;
+  for (int k = 0; k < 400; ++k) {
+    c.setTransport({true, true, ppq, 120}); const Buf b = render(c, 128); ppq += 128.0 / 44100 * 2;
+    all.l.insert(all.l.end(), b.l.begin(), b.l.end()); all.r.insert(all.r.end(), b.r.begin(), b.r.end());
+  }
+  return all;
+}
+static void testMoonRepeatable() {
+  const Buf a = moonRun(), b = moonRun();
+  for (size_t i = 0; i < a.l.size(); ++i) if (a.l[i] != b.l[i] || a.r[i] != b.r[i]) { CHECK(false, "moon differs at %zu", i); break; }
+}
+
 int main() {
   testEngine();
   testPitch();
   testVoices();
   testSafety();
   testDc();
+  testRatio();
+  testOrbitNeverSilent();
+  testMoonRepeatable();
   std::printf(g_fail ? "%d FAILURES\n" : "ALL PASSED\n", g_fail);
   return g_fail ? 1 : 0;
 }
