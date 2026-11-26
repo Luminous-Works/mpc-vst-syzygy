@@ -1,6 +1,6 @@
 # SYZYGY: design spec
 
-Date: 2026-11-26. Owner: Lumina Aerospace LLC. Status: approved by Tony 2026-11-26. No code yet.
+Date: 2026-11-26. Owner: Lumina Aerospace LLC. Status: approved by Tony 2026-11-26; built, and sound and screen approved the same day.
 "SYZYGY" is a working name. A search of the live Open MPC catalog page and the Lumina.Aerospace folder names
 found no use of it. This was not a trademark search.
 
