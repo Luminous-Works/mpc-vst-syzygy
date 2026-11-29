@@ -1,6 +1,6 @@
 # SYZYGY
 
-**Lumina Aerospace LLC.** An eight-voice instrument for Akai MPC standalone hardware. Every note is four related waves spread across stereo.
+**Lumina Aerospace**, a division of Luminous.Works LLC. An eight-voice instrument for Akai MPC standalone hardware. Every note is four related waves spread across stereo.
 
 > **Not tested on MPC hardware.** CPU load on an MPC is unmeasured.
 
