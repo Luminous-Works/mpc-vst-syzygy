@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """make_sea_skin.py - SYZYGY's MPC screen: midnight sea, teal and coral, four static tide lines.
 
-Original artwork by Lumina Aerospace LLC, drawn by this script over the SDK's generated layout. Adapted from our
+Original artwork by Lumina Aerospace, drawn by this script over the SDK's generated layout. Adapted from our
 Audity '78 skin script (same frame order, menu and segment-button handling).
     python SDK/tools/gen_ui.py --params build/params.json --ui ui.json --out build/skin-stock --kit-cache build
     python tools/make_sea_skin.py build/skin-stock skins

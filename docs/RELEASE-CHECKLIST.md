@@ -10,7 +10,7 @@ Every step below needs Tony's go-ahead.
 2. [ ] Create the public repo `Luminous-Works/mpc-vst-syzygy` (the URL already in plugin.json) and push.
 3. [ ] Clone the catalog repo (`open-mpc/mpc-vst-plugins`) outside this folder with `core.autocrlf=false`.
        Make per-CPU zips with its `tools/sdk_release.py`:
-       `python tools/sdk_release.py "<SYZYGY>/build/Lumina Aerospace LLC - VST - SYZYGY" --version 0.1.0 --id syzygy --repo Luminous-Works/mpc-vst-syzygy --license MIT -o "<SYZYGY>/dist"`
+       `python tools/sdk_release.py "<SYZYGY>/build/Lumina Aerospace - VST - SYZYGY" --version 0.1.0 --id syzygy --repo Luminous-Works/mpc-vst-syzygy --license MIT -o "<SYZYGY>/dist"`
 4. [ ] Check each zip with `tools/catalog_check.py <zip> --catalog`. Installer scripts must have 0 carriage
        returns. Each zip needs LICENSE and the third-party notices, including the SDK's MIT notice.
 5. [ ] Screenshot from `docs/screenshots/`, pinned to a tag or commit.

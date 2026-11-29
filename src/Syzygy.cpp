@@ -1,4 +1,4 @@
-// SYZYGY, an MPC instrument by Lumina Aerospace LLC. Wrapper only; the sound is in lumina/syzygy_core.hpp.
+// SYZYGY, an MPC instrument by Lumina Aerospace. Wrapper only; the sound is in lumina/syzygy_core.hpp.
 // Parameter ids and order are permanent. Append only. Parameter 0 is Level (the host nudges it on load).
 #include "mpc_plugin.h"
 #include "lumina/syzygy_core.hpp"
@@ -59,7 +59,7 @@ class Syzygy : public mpc::Plugin {
  private:
   static mpc::PluginInfo makeInfo() {
     mpc::PluginInfo i;
-    i.name = "SYZYGY"; i.vendor = "Lumina Aerospace LLC"; i.uniqueId = MPC_FOURCC('S', 'y', 'Z', 'g');
+    i.name = "SYZYGY"; i.vendor = "Lumina Aerospace"; i.uniqueId = MPC_FOURCC('S', 'y', 'Z', 'g');
     i.version = 100; i.isInstrument = true; i.numInputs = 0; i.numOutputs = 2;
     return i;
   }
